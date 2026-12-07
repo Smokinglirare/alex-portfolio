@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Project } from "@/data/projects";
 import VideoDialog from "./VideoDialog";
 import styles from "./Portfolio.module.css";
@@ -15,11 +15,17 @@ export default function WorkGrid({ projects }: Props) {
   return (
     <>
       <ul className={styles.grid}>
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <li
             key={project.id}
             className={styles.item}
             data-wide={project.wide ? "true" : "false"}
+            data-reveal="lift"
+            style={
+              {
+                "--reveal-delay": `${Math.min(index, 4) * 70}ms`,
+              } as CSSProperties
+            }
           >
             <button
               type="button"

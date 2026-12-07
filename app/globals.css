@@ -217,6 +217,54 @@ button {
   border: 0;
 }
 
+/* Scroll reveals — cinematic fade + slight Y; reversed softly on leave.
+   Gated by html.reveal-enabled so content stays visible without JS. */
+:root {
+  --reveal-duration: 780ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-y: 1.35rem;
+  --reveal-y-out: 0.55rem;
+}
+
+html.reveal-enabled [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease),
+    transform var(--reveal-duration) var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.reveal-enabled [data-reveal="soft"] {
+  --reveal-y: 0.85rem;
+}
+
+html.reveal-enabled [data-reveal="lift"] {
+  --reveal-y: 1.75rem;
+}
+
+html.reveal-enabled [data-reveal-state="in"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.reveal-enabled [data-reveal-state="out"] {
+  opacity: 0.22;
+  transform: translate3d(0, var(--reveal-y-out), 0);
+}
+
+html.reveal-enabled [data-reveal-state="out"][data-reveal-dir="up"] {
+  transform: translate3d(0, calc(var(--reveal-y-out) * -1), 0);
+}
+
+html.reveal-static [data-reveal],
+html.reveal-static [data-reveal-state] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -232,5 +280,11 @@ button {
 
   html.theme-ready[data-theme-switching="true"] .theme-dissolve {
     animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

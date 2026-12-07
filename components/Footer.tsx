@@ -1,17 +1,22 @@
+import type { CSSProperties } from "react";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
   return (
     <footer id="contact" className={styles.footer}>
       <div className={`section-shell ${styles.inner}`}>
-        <div className={styles.headingRow}>
+        <div className={styles.headingRow} data-reveal="soft">
           <h2 className={`${styles.heading} theme-ink theme-dissolve`}>
             Let&apos;s Work Together
           </h2>
           <div className={`${styles.rule} theme-line`} aria-hidden="true" />
         </div>
 
-        <div className={styles.row}>
+        <div
+          className={styles.row}
+          data-reveal
+          style={{ "--reveal-delay": "80ms" } as CSSProperties}
+        >
           <div className={styles.copy}>
             <p className={`${styles.prompt} theme-ink`}>
               Have a project in mind? Get in touch.

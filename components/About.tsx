@@ -1,15 +1,20 @@
+import type { CSSProperties } from "react";
 import styles from "./About.module.css";
 
 export default function About() {
   return (
     <section id="about" className={styles.section} aria-labelledby="about-heading">
       <div className={`section-shell ${styles.inner}`}>
-        <div className={styles.media} aria-hidden="true">
+        <div className={styles.media} aria-hidden="true" data-reveal="lift">
           <div className={`${styles.image} ${styles.imageDark}`} />
           <div className={`${styles.image} ${styles.imageLight}`} />
         </div>
 
-        <div className={styles.copy}>
+        <div
+          className={styles.copy}
+          data-reveal="soft"
+          style={{ "--reveal-delay": "90ms" } as CSSProperties}
+        >
           <div className={styles.labelRow}>
             <h2 id="about-heading" className={`${styles.label} theme-ink theme-dissolve`}>
               About

@@ -6,7 +6,7 @@ export default function Portfolio() {
   return (
     <section id="work" className={styles.section} aria-labelledby="portfolio-heading">
       <div className={`section-shell ${styles.inner}`}>
-        <div className={styles.headingRow}>
+        <div className={styles.headingRow} data-reveal="soft">
           <h2
             id="portfolio-heading"
             className={`${styles.heading} theme-ink theme-dissolve`}
