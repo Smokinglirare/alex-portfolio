@@ -1,24 +1,16 @@
 .hero {
   position: relative;
   min-height: var(--hero-min);
-  isolation: isolate;
-  overflow: clip;
-}
-
-.stage {
-  position: relative;
-  min-height: var(--hero-min);
   display: grid;
   align-items: end;
+  isolation: isolate;
   overflow: clip;
 }
 
 .media {
   position: absolute;
-  inset: -4% 0 -6%;
+  inset: 0;
   z-index: 0;
-  will-change: transform;
-  transform: translate3d(0, 0, 0) scale(1.02);
 }
 
 .image {
@@ -215,12 +207,6 @@ html[data-theme="light"] .role {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .media {
-    inset: 0;
-    transform: none !important;
-    will-change: auto;
-  }
-
   .imageDark {
     animation: none;
   }
