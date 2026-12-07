@@ -2,6 +2,8 @@
   padding-block: var(--section-y);
   border-top: 1px solid var(--line-color);
   background: var(--bg);
+  overflow: visible;
+  --about-grow: 0;
 }
 
 :global(html.theme-ready) .section {
@@ -14,14 +16,18 @@
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: stretch;
+  overflow: visible;
 }
 
 .media {
   position: relative;
   min-height: clamp(260px, 48vw, 460px);
   overflow: hidden;
-  /* Helps clip-path reveal read as a still plate. */
   isolation: isolate;
+  z-index: 1;
+  /* Grow toward the copy column so the plate clearly overlaps type. */
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .image {
@@ -64,6 +70,8 @@ html[data-theme="light"] .imageLight {
 }
 
 .copy {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-content: center;
   gap: 1.1rem;
@@ -155,11 +163,18 @@ html[data-theme="light"] .body {
 @media (min-width: 880px) {
   .inner {
     grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(2rem, 5vw, 4rem);
+    /* Negative gap so grow can spill into the copy column. */
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: center;
   }
 
-  html[data-theme="dark"] .copy {
-    padding-left: 0.5rem;
+  .media {
+    min-height: 480px;
+    /* Soft edge into the text column while overlapping. */
+    box-shadow:
+      calc(18px + 28px * var(--about-grow)) 0 40px
+        color-mix(in srgb, var(--bg) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent);
   }
 
   html[data-theme="light"] .media {
@@ -168,5 +183,49 @@ html[data-theme="light"] .body {
 
   html[data-theme="dark"] .media {
     min-height: 480px;
+  }
+
+  .copy {
+    /* Type sits above the growing plate — overlap is visual, not illegible. */
+    z-index: 2;
+    padding-left: clamp(1.6rem, 4vw, 2.8rem);
+    margin-left: 0;
+  }
+
+  .lead,
+  .body,
+  .labelRow,
+  .cta {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Soft edge — plate stays visible under the padding, type stays clear. */
+  .copy::before {
+    content: "";
+    position: absolute;
+    inset: -0.9rem -0.5rem -0.9rem -3.2rem;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--bg) 35%, transparent) 26%,
+      color-mix(in srgb, var(--bg) 82%, transparent) 52%,
+      var(--bg) 78%
+    );
+    opacity: calc(0.65 + 0.35 * var(--about-grow, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media {
+    transform: none !important;
+    will-change: auto;
+    box-shadow: none;
+  }
+
+  .copy::before {
+    opacity: 0 !important;
   }
 }

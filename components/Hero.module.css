@@ -1,16 +1,13 @@
 .hero {
   position: relative;
-  /* Scroll runway so sticky stage can hold type while media drifts. */
-  min-height: max(var(--hero-min), 132svh);
+  min-height: var(--hero-min);
   isolation: isolate;
+  overflow: clip;
 }
 
 .stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   min-height: var(--hero-min);
-  height: 100svh;
-  max-height: 920px;
   display: grid;
   align-items: end;
   overflow: clip;
@@ -18,7 +15,7 @@
 
 .media {
   position: absolute;
-  inset: -10% 0 -14%;
+  inset: -4% 0 -6%;
   z-index: 0;
   will-change: transform;
   transform: translate3d(0, 0, 0) scale(1.02);
@@ -215,31 +212,9 @@ html[data-theme="light"] .role {
     max-width: min(100% - (var(--gutter) * 2), 48rem);
     padding-bottom: clamp(4.5rem, 11vw, 7.5rem);
   }
-
-  .hero {
-    min-height: max(var(--hero-min), 148svh);
-  }
-}
-
-@media (pointer: coarse) {
-  .hero {
-    /* Less runway on touch — keep a hint of sticky without long pins. */
-    min-height: max(var(--hero-min), 118svh);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero {
-    min-height: var(--hero-min);
-  }
-
-  .stage {
-    position: relative;
-    height: auto;
-    max-height: none;
-    min-height: var(--hero-min);
-  }
-
   .media {
     inset: 0;
     transform: none !important;

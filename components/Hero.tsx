@@ -20,20 +20,17 @@ export default function Hero() {
     const apply = () => {
       if (!canUseParallax() || reduce.matches) {
         media.style.transform = "translate3d(0,0,0) scale(1.02)";
-        media.style.setProperty("--hero-parallax", "0");
         return;
       }
 
+      /* Exit parallax only — no sticky runway; page scroll is immediate. */
       const rect = section.getBoundingClientRect();
-      const total = Math.max(section.offsetHeight - window.innerHeight, 1);
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const progress = scrolled / total;
-      /* Media drifts up under sticky type — cinematic, not jumpy. */
-      const amplitude = coarse.matches ? 28 : 72;
+      const h = Math.max(section.offsetHeight, 1);
+      const progress = Math.min(Math.max(-rect.top / h, 0), 1);
+      const amplitude = coarse.matches ? 12 : 28;
       const y = progress * amplitude;
-      const scale = 1.02 + progress * (coarse.matches ? 0.015 : 0.035);
+      const scale = 1.02 + progress * (coarse.matches ? 0.01 : 0.02);
       media.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-      media.style.setProperty("--hero-parallax", progress.toFixed(4));
     };
 
     apply();
