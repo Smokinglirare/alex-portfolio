@@ -108,6 +108,11 @@ html {
   background: var(--bg);
 }
 
+/* Lenis owns wheel smoothing — avoid double-easing with CSS scroll-behavior. */
+html.lenis-active {
+  scroll-behavior: auto;
+}
+
 body {
   min-height: 100%;
   background: var(--bg);
@@ -217,10 +222,11 @@ button {
   border: 0;
 }
 
-/* Scroll reveals — cinematic fade + slight Y; reversed softly on leave.
-   Gated by html.reveal-enabled so content stays visible without JS. */
+/* Scroll reveals — cinematic fade + slight Y; clip/mask for stills.
+   Gated by html.reveal-enabled so content stays visible without JS.
+   Plays with Lenis (native scroll position) — no competing scroll drivers. */
 :root {
-  --reveal-duration: 780ms;
+  --reveal-duration: 880ms;
   --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --reveal-y: 1.35rem;
   --reveal-y-out: 0.55rem;
@@ -231,7 +237,8 @@ html.reveal-enabled [data-reveal] {
   transform: translate3d(0, var(--reveal-y), 0);
   transition:
     opacity var(--reveal-duration) var(--reveal-ease),
-    transform var(--reveal-duration) var(--reveal-ease);
+    transform var(--reveal-duration) var(--reveal-ease),
+    clip-path var(--reveal-duration) var(--reveal-ease);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -244,9 +251,31 @@ html.reveal-enabled [data-reveal="lift"] {
   --reveal-y: 1.75rem;
 }
 
+/* Folvra-like still reveal: soft wipe + slight scale settle. */
+html.reveal-enabled [data-reveal="clip"] {
+  opacity: 1;
+  --reveal-y: 0;
+  clip-path: inset(14% 6% 18% 6%);
+  transform: scale(1.035);
+  will-change: clip-path, transform, opacity;
+  filter: brightness(0.92);
+  transition:
+    clip-path calc(var(--reveal-duration) + 120ms) var(--reveal-ease),
+    transform calc(var(--reveal-duration) + 80ms) var(--reveal-ease),
+    filter var(--reveal-duration) var(--reveal-ease),
+    opacity 420ms var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
 html.reveal-enabled [data-reveal-state="in"] {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+html.reveal-enabled [data-reveal="clip"][data-reveal-state="in"] {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  filter: none;
 }
 
 html.reveal-enabled [data-reveal-state="out"] {
@@ -258,10 +287,21 @@ html.reveal-enabled [data-reveal-state="out"][data-reveal-dir="up"] {
   transform: translate3d(0, calc(var(--reveal-y-out) * -1), 0);
 }
 
+html.reveal-enabled [data-reveal="clip"][data-reveal-state="out"] {
+  opacity: 0.85;
+  clip-path: inset(6% 3% 8% 3%);
+  transform: scale(1.015);
+  filter: brightness(0.94);
+}
+
 html.reveal-static [data-reveal],
-html.reveal-static [data-reveal-state] {
+html.reveal-static [data-reveal-state],
+html.motion-static [data-reveal],
+html.motion-static [data-reveal-state] {
   opacity: 1 !important;
   transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
   transition: none !important;
 }
 
@@ -285,6 +325,8 @@ html.reveal-static [data-reveal-state] {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

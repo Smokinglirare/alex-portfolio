@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { THEME_STORAGE_KEY } from "@/lib/theme-script";
+import { readScrollY, scrollToY } from "@/lib/motion";
 import styles from "./ThemeToggle.module.css";
 
 type Theme = "dark" | "light";
@@ -33,7 +34,7 @@ export default function ThemeToggle() {
   function toggle() {
     const root = document.documentElement;
     const next: Theme = readTheme() === "dark" ? "light" : "dark";
-    const scrollY = window.scrollY;
+    const scrollY = readScrollY();
 
     root.classList.add("theme-ready");
     root.setAttribute("data-theme-switching", "true");
@@ -48,10 +49,10 @@ export default function ThemeToggle() {
 
     setTheme(next);
 
-    // Keep scroll position stable during the dissolve (no jump to top).
+    // Keep scroll position stable during the dissolve (Lenis-aware).
     const restoreScroll = () => {
-      if (Math.abs(window.scrollY - scrollY) > 1) {
-        window.scrollTo({ top: scrollY, left: 0, behavior: "instant" as ScrollBehavior });
+      if (Math.abs(readScrollY() - scrollY) > 1) {
+        scrollToY(scrollY, true);
       }
     };
     restoreScroll();

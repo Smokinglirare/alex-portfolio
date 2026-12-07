@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Magnetic from "./Magnetic";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -21,18 +22,20 @@ export default function Footer() {
             <p className={`${styles.prompt} theme-ink`}>
               Have a project in mind? Get in touch.
             </p>
-            <a
-              className={`${styles.email} theme-border theme-ink`}
-              href="mailto:alexander@klondiras.se"
-            >
-              <span className={styles.envelope} aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
-                  <rect x="3" y="5" width="18" height="14" rx="1.5" />
-                  <path d="m4 7 8 6 8-6" />
-                </svg>
-              </span>
-              <span>alexander@klondiras.se</span>
-            </a>
+            <Magnetic strength={0.28} radius={96}>
+              <a
+                className={`${styles.email} theme-border theme-ink`}
+                href="mailto:alexander@klondiras.se"
+              >
+                <span className={styles.envelope} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <rect x="3" y="5" width="18" height="14" rx="1.5" />
+                    <path d="m4 7 8 6 8-6" />
+                  </svg>
+                </span>
+                <span>alexander@klondiras.se</span>
+              </a>
+            </Magnetic>
           </div>
 
           <ul className={styles.social} aria-label="Social links">

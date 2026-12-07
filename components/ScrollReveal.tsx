@@ -38,11 +38,14 @@ export default function ScrollReveal() {
     root.classList.remove("reveal-static");
     root.classList.add("reveal-enabled");
 
+    /* Thresholds tuned for Lenis-smoothed scroll — still uses native IO root. */
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const el = entry.target;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+          const isClip = el.getAttribute("data-reveal") === "clip";
+          const enterRatio = isClip ? 0.08 : 0.12;
+          if (entry.isIntersecting && entry.intersectionRatio >= enterRatio) {
             el.setAttribute("data-reveal-state", "in");
             el.removeAttribute("data-reveal-dir");
             continue;
@@ -56,8 +59,8 @@ export default function ScrollReveal() {
         }
       },
       {
-        threshold: [0, 0.12, 0.28],
-        rootMargin: "0px 0px -6% 0px",
+        threshold: [0, 0.08, 0.12, 0.28, 0.45],
+        rootMargin: "0px 0px -5% 0px",
       },
     );
 

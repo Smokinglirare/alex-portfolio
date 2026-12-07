@@ -1,8 +1,10 @@
 .header {
-  position: absolute;
+  /* Fixed so sticky hero scrub doesn't yank the nav mid-scene. */
+  position: fixed;
   inset: 0 0 auto;
   z-index: 40;
   padding-top: 1.15rem;
+  pointer-events: none;
 }
 
 .inner {
@@ -10,6 +12,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
+  pointer-events: auto;
 }
 
 .logo {

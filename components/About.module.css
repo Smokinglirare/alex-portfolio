@@ -20,6 +20,8 @@
   position: relative;
   min-height: clamp(260px, 48vw, 460px);
   overflow: hidden;
+  /* Helps clip-path reveal read as a still plate. */
+  isolation: isolate;
 }
 
 .image {

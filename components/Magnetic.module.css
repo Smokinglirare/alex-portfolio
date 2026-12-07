@@ -1,0 +1,23 @@
+.root {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.inner {
+  display: inline-flex;
+  will-change: transform;
+  transition: none;
+}
+
+/* Soft settle hint when magnetism is live (fine pointer only). */
+@media (hover: hover) and (pointer: fine) {
+  .active .inner {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transform: none !important;
+  }
+}

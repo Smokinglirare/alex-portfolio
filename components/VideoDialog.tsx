@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from "react";
 import type { Project, VideoSource } from "@/data/projects";
+import { getLenis } from "@/lib/motion";
 import styles from "./VideoDialog.module.css";
 
 type Props = {
@@ -53,8 +54,11 @@ export default function VideoDialog({ project, onClose }: Props) {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const lenis = getLenis();
+    lenis?.stop();
     return () => {
       document.body.style.overflow = previous;
+      lenis?.start();
     };
   }, [open]);
 
@@ -72,6 +76,7 @@ export default function VideoDialog({ project, onClose }: Props) {
       ref={dialogRef}
       className={styles.dialog}
       aria-labelledby={titleId}
+      data-lenis-prevent
       onClose={handleClose}
       onClick={(e) => {
         if (e.target === dialogRef.current) handleClose();
