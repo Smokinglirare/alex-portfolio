@@ -1,0 +1,28 @@
+import { projects } from "@/data/projects";
+import WorkGrid from "./WorkGrid";
+import styles from "./Portfolio.module.css";
+
+export default function Portfolio() {
+  return (
+    <section id="work" className={styles.section} aria-labelledby="portfolio-heading">
+      <div className={`section-shell ${styles.inner}`}>
+        <div className={styles.headingRow}>
+          <h2 id="portfolio-heading" className={styles.heading}>
+            Portfolio
+          </h2>
+          <div className={styles.rule} aria-hidden="true" />
+          <a
+            className={styles.more}
+            href="https://vimeo.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            See More Work <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <WorkGrid projects={projects} />
+      </div>
+    </section>
+  );
+}

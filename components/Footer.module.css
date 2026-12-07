@@ -1,0 +1,120 @@
+.footer {
+  padding-block: var(--section-y) 1.6rem;
+  border-top: 1px solid var(--line-color);
+  background: var(--bg);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.headingRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.heading {
+  font-family: var(--ui-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+html[data-theme="light"] .heading {
+  font-family: var(--display-family);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.rule {
+  height: 1px;
+  background: var(--line-color);
+}
+
+.row {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.copy {
+  display: grid;
+  gap: 1rem;
+}
+
+.prompt {
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+}
+
+html[data-theme="light"] .prompt {
+  color: rgba(58, 36, 24, 0.78);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--line-color);
+  border-radius: var(--email-radius);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.email:hover {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  border-color: color-mix(in srgb, var(--fg) 45%, transparent);
+}
+
+.envelope {
+  display: inline-flex;
+  opacity: 0.9;
+}
+
+.social {
+  list-style: none;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.social a {
+  display: inline-flex;
+  opacity: 0.85;
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+
+.social a:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-color);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-soft);
+}
+
+@media (min-width: 760px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}

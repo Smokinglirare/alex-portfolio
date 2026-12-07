@@ -1,0 +1,158 @@
+.hero {
+  position: relative;
+  min-height: var(--hero-min);
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  background-image: var(--hero-image);
+  background-size: cover;
+  background-position: var(--hero-object-position);
+  filter: var(--hero-filter);
+  transform: scale(1.02);
+  animation: heroIn 1.4s var(--ease) both;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 35%, transparent) 0%,
+      transparent 28%,
+      color-mix(in srgb, var(--bg) 18%, transparent) 58%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 55%, transparent) 0%,
+      transparent 48%
+    );
+}
+
+html[data-theme="light"] .veil {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 20%, transparent) 0%,
+      transparent 34%,
+      color-mix(in srgb, var(--bg) 35%, transparent) 72%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 100%
+    ),
+    linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--bg) 62%, transparent) 0%,
+      transparent 42%
+    );
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(3.5rem, 10vw, 6.5rem);
+  padding-top: 7rem;
+  max-width: min(100% - (var(--gutter) * 2), 42rem);
+  margin-right: auto;
+  margin-left: max(
+    var(--gutter),
+    calc((100% - var(--page-max)) / 2 + var(--gutter))
+  );
+  animation: copyIn 900ms var(--ease) 180ms both;
+}
+
+.name {
+  font-family: var(--display-family);
+  font-weight: var(--display-weight);
+  font-size: var(--hero-name-size);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-transform);
+  line-height: 0.95;
+  color: var(--fg);
+  margin-bottom: 0.85rem;
+}
+
+html[data-theme="dark"] .name {
+  font-style: italic;
+  font-weight: 500;
+}
+
+html[data-theme="light"] .name {
+  font-style: normal;
+  max-width: 11ch;
+}
+
+.role {
+  font-family: var(--ui-family);
+  font-size: var(--role-size);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.88;
+  margin-bottom: 1.6rem;
+}
+
+html[data-theme="light"] .role {
+  font-family: var(--display-family);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 1;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: gap 200ms var(--ease), opacity 160ms var(--ease);
+}
+
+.cta:hover {
+  gap: 0.7rem;
+  opacity: 0.85;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes copyIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 900px) {
+  .content {
+    max-width: min(100% - (var(--gutter) * 2), 48rem);
+    padding-bottom: clamp(4.5rem, 11vw, 7.5rem);
+  }
+}

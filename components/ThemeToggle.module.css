@@ -1,0 +1,65 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  transition: background 180ms var(--ease);
+}
+
+.toggle:hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.track {
+  position: relative;
+  width: 1.35rem;
+  height: 2px;
+  background: var(--fg);
+  display: block;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  transform: translate(-50%, -50%);
+  transition: left 220ms var(--ease);
+  left: 0;
+}
+
+.knob[data-theme-active="light"] {
+  left: 100%;
+}
+
+html[data-theme="dark"] .track {
+  width: 1.15rem;
+  height: 1px;
+}
+
+html[data-theme="dark"] .knob {
+  display: none;
+}
+
+html[data-theme="dark"] .toggle::after {
+  content: "";
+  position: absolute;
+  width: 1.15rem;
+  height: 1px;
+  background: var(--fg);
+  opacity: 0.9;
+}
+
+html[data-theme="dark"] .toggle {
+  position: relative;
+}
+
+html[data-theme="dark"] .track {
+  opacity: 0;
+}

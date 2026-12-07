@@ -1,0 +1,127 @@
+.section {
+  padding-block: var(--section-y);
+  border-top: 1px solid var(--line-color);
+  background: var(--bg);
+}
+
+.inner {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: stretch;
+}
+
+.media {
+  position: relative;
+  min-height: clamp(260px, 48vw, 460px);
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  background-image: var(--about-image);
+  background-size: cover;
+  background-position: var(--about-object-position);
+  filter: var(--about-filter);
+  transform: scale(1.02);
+}
+
+.copy {
+  display: grid;
+  align-content: center;
+  gap: 1.1rem;
+  padding-block: 0.4rem;
+}
+
+.labelRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.label {
+  font-family: var(--ui-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+html[data-theme="light"] .label {
+  font-family: var(--display-family);
+  font-weight: 700;
+}
+
+.rule {
+  height: 1px;
+  background: var(--line-color);
+}
+
+.lead {
+  font-family: var(--title-family);
+  font-weight: var(--display-weight);
+  font-size: var(--about-title-size);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-transform);
+  line-height: 1.15;
+  max-width: 18ch;
+}
+
+html[data-theme="dark"] .lead {
+  font-style: italic;
+  max-width: 16ch;
+  font-weight: 500;
+}
+
+html[data-theme="light"] .lead {
+  max-width: 22ch;
+  line-height: 1.08;
+}
+
+.body {
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--fg-muted);
+}
+
+html[data-theme="light"] .body {
+  color: rgba(58, 36, 24, 0.82);
+  font-size: 0.92rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: gap 180ms var(--ease);
+}
+
+.cta:hover {
+  gap: 0.65rem;
+}
+
+@media (min-width: 880px) {
+  .inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  html[data-theme="dark"] .copy {
+    padding-left: 0.5rem;
+  }
+
+  html[data-theme="light"] .media {
+    min-height: 520px;
+  }
+
+  html[data-theme="dark"] .media {
+    min-height: 480px;
+  }
+}
