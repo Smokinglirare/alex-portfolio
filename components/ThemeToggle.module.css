@@ -19,6 +19,11 @@
   height: 2px;
   background: var(--fg);
   display: block;
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    opacity var(--theme-duration) var(--theme-ease),
+    width var(--theme-duration) var(--theme-ease),
+    height var(--theme-duration) var(--theme-ease);
 }
 
 .knob {
@@ -30,7 +35,11 @@
   background: var(--bg);
   border: 2px solid var(--fg);
   transform: translate(-50%, -50%);
-  transition: left 220ms var(--ease);
+  transition:
+    left 220ms var(--ease),
+    background-color var(--theme-duration) var(--theme-ease),
+    border-color var(--theme-duration) var(--theme-ease),
+    opacity var(--theme-duration) var(--theme-ease);
   left: 0;
 }
 
@@ -44,7 +53,8 @@ html[data-theme="dark"] .track {
 }
 
 html[data-theme="dark"] .knob {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 html[data-theme="dark"] .toggle::after {
@@ -54,6 +64,13 @@ html[data-theme="dark"] .toggle::after {
   height: 1px;
   background: var(--fg);
   opacity: 0.9;
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    opacity var(--theme-duration) var(--theme-ease);
+}
+
+html[data-theme="light"] .toggle::after {
+  opacity: 0;
 }
 
 html[data-theme="dark"] .toggle {

@@ -12,13 +12,21 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={`section-shell ${styles.inner}`}>
-        <a href="#top" className={styles.logo} aria-label="Alexander Klondiras home">
+        <a
+          href="#top"
+          className={`${styles.logo} theme-ink theme-dissolve`}
+          aria-label="Alexander Klondiras home"
+        >
           AK
         </a>
 
         <nav className={styles.nav} aria-label="Primary">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className={styles.link}>
+            <a
+              key={link.href}
+              href={link.href}
+              className={`${styles.link} theme-ink`}
+            >
               {link.label}
             </a>
           ))}

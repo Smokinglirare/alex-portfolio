@@ -4,6 +4,12 @@
   background: var(--bg);
 }
 
+:global(html.theme-ready) .section {
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    border-color var(--theme-duration) var(--theme-ease);
+}
+
 .inner {
   display: grid;
   gap: clamp(1.4rem, 3vw, 2rem);
@@ -81,7 +87,17 @@ html[data-theme="light"] .heading {
   background-size: cover;
   filter: var(--thumb-filter);
   transform: scale(1.01);
-  transition: transform 700ms var(--ease), filter 300ms var(--ease);
+  transition:
+    transform 700ms var(--ease),
+    filter var(--theme-duration) var(--theme-ease),
+    background-position var(--theme-duration) var(--theme-ease);
+}
+
+:global(html.theme-ready) .thumb {
+  transition:
+    transform 700ms var(--ease),
+    filter var(--theme-duration) var(--theme-ease),
+    background-position var(--theme-duration) var(--theme-ease);
 }
 
 html[data-theme="dark"] .thumb {

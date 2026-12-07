@@ -4,6 +4,12 @@
   background: var(--bg);
 }
 
+:global(html.theme-ready) .section {
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    border-color var(--theme-duration) var(--theme-ease);
+}
+
 .inner {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
@@ -19,11 +25,40 @@
 .image {
   position: absolute;
   inset: 0;
-  background-image: var(--about-image);
   background-size: cover;
-  background-position: var(--about-object-position);
-  filter: var(--about-filter);
   transform: scale(1.02);
+  will-change: opacity, filter;
+}
+
+.imageDark {
+  background-image: url("/images/about-dark.jpg");
+  background-position: 30% center;
+  filter: brightness(0.48) contrast(1.15) saturate(0.55);
+  opacity: 1;
+  z-index: 0;
+}
+
+.imageLight {
+  background-image: url("/images/about-light.jpg");
+  background-position: center 35%;
+  filter: brightness(0.9) contrast(1.06) saturate(1.05);
+  opacity: 0;
+  z-index: 1;
+}
+
+html[data-theme="light"] .imageDark {
+  opacity: 0;
+}
+
+html[data-theme="light"] .imageLight {
+  opacity: 1;
+}
+
+:global(html.theme-ready) .imageDark,
+:global(html.theme-ready) .imageLight {
+  transition:
+    opacity var(--theme-duration) var(--theme-ease),
+    filter var(--theme-duration) var(--theme-ease);
 }
 
 .copy {
@@ -66,6 +101,7 @@ html[data-theme="light"] .label {
   text-transform: var(--display-transform);
   line-height: 1.15;
   max-width: 18ch;
+  color: var(--fg);
 }
 
 html[data-theme="dark"] .lead {
@@ -100,7 +136,14 @@ html[data-theme="light"] .body {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--fg);
   transition: gap 180ms var(--ease);
+}
+
+:global(html.theme-ready) .cta {
+  transition:
+    gap 180ms var(--ease),
+    color var(--theme-duration) var(--theme-ease);
 }
 
 .cta:hover {

@@ -10,6 +10,9 @@
   --section-y: clamp(3.5rem, 8vw, 6.5rem);
   --line: 1px solid color-mix(in srgb, var(--fg) 28%, transparent);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Cinematic theme dissolve — gated by html.theme-ready (no FOUC) */
+  --theme-duration: 420ms;
+  --theme-ease: cubic-bezier(0.4, 0.05, 0.2, 1);
 
   --hero-min: min(100svh, 920px);
   --hero-object-position: center 40%;
@@ -117,6 +120,50 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Theme transitions only after first paint (ThemeToggle adds .theme-ready). */
+html.theme-ready,
+html.theme-ready body {
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    color var(--theme-duration) var(--theme-ease);
+}
+
+html.theme-ready .site {
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    color var(--theme-duration) var(--theme-ease);
+}
+
+html.theme-ready .theme-ink {
+  transition: color var(--theme-duration) var(--theme-ease);
+}
+
+html.theme-ready .theme-line {
+  transition: background-color var(--theme-duration) var(--theme-ease);
+}
+
+html.theme-ready .theme-border {
+  transition:
+    border-color var(--theme-duration) var(--theme-ease),
+    background-color var(--theme-duration) var(--theme-ease),
+    border-radius var(--theme-duration) var(--theme-ease);
+}
+
+/* Soft dissolve while typeface / casing swaps mid-transition */
+html.theme-ready[data-theme-switching="true"] .theme-dissolve {
+  animation: themeTypeDissolve var(--theme-duration) var(--theme-ease);
+}
+
+@keyframes themeTypeDissolve {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.28;
+  }
+}
+
 img,
 video {
   display: block;
@@ -181,5 +228,9 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  html.theme-ready[data-theme-switching="true"] .theme-dissolve {
+    animation: none;
   }
 }

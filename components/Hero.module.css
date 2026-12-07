@@ -16,46 +16,87 @@
 .image {
   position: absolute;
   inset: 0;
-  background-image: var(--hero-image);
   background-size: cover;
-  background-position: var(--hero-object-position);
-  filter: var(--hero-filter);
   transform: scale(1.02);
+  will-change: opacity, filter;
+}
+
+.imageDark {
+  background-image: url("/images/hero-dark.jpg");
+  background-position: center 45%;
+  filter: brightness(0.52) contrast(1.08) saturate(0.7) hue-rotate(-8deg);
+  opacity: 1;
   animation: heroIn 1.4s var(--ease) both;
+  z-index: 0;
+}
+
+.imageLight {
+  background-image: url("/images/hero-light.jpg");
+  background-position: 62% center;
+  filter: brightness(0.92) contrast(1.05) saturate(1.05);
+  opacity: 0;
+  z-index: 1;
+}
+
+html[data-theme="light"] .imageDark {
+  opacity: 0;
+}
+
+html[data-theme="light"] .imageLight {
+  opacity: 1;
+}
+
+:global(html.theme-ready) .imageDark,
+:global(html.theme-ready) .imageLight {
+  transition:
+    opacity var(--theme-duration) var(--theme-ease),
+    filter var(--theme-duration) var(--theme-ease);
 }
 
 .veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--bg) 35%, transparent) 0%,
-      transparent 28%,
-      color-mix(in srgb, var(--bg) 18%, transparent) 58%,
-      color-mix(in srgb, var(--bg) 78%, transparent) 100%
-    ),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--bg) 55%, transparent) 0%,
-      transparent 48%
-    );
+  z-index: 2;
+  pointer-events: none;
 }
 
-html[data-theme="light"] .veil {
+.veilDark {
+  opacity: 1;
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--bg) 20%, transparent) 0%,
-      transparent 34%,
-      color-mix(in srgb, var(--bg) 35%, transparent) 72%,
-      color-mix(in srgb, var(--bg) 88%, transparent) 100%
+      rgba(5, 5, 5, 0.35) 0%,
+      transparent 28%,
+      rgba(5, 5, 5, 0.18) 58%,
+      rgba(5, 5, 5, 0.78) 100%
     ),
+    linear-gradient(90deg, rgba(5, 5, 5, 0.55) 0%, transparent 48%);
+}
+
+.veilLight {
+  opacity: 0;
+  background:
     linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--bg) 62%, transparent) 0%,
-      transparent 42%
-    );
+      180deg,
+      rgba(242, 232, 212, 0.2) 0%,
+      transparent 34%,
+      rgba(242, 232, 212, 0.35) 72%,
+      rgba(242, 232, 212, 0.88) 100%
+    ),
+    linear-gradient(100deg, rgba(242, 232, 212, 0.62) 0%, transparent 42%);
+}
+
+html[data-theme="light"] .veilDark {
+  opacity: 0;
+}
+
+html[data-theme="light"] .veilLight {
+  opacity: 1;
+}
+
+:global(html.theme-ready) .veilDark,
+:global(html.theme-ready) .veilLight {
+  transition: opacity var(--theme-duration) var(--theme-ease);
 }
 
 .content {
@@ -120,7 +161,17 @@ html[data-theme="light"] .role {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fg);
-  transition: gap 200ms var(--ease), opacity 160ms var(--ease);
+  transition:
+    gap 200ms var(--ease),
+    opacity 160ms var(--ease),
+    color var(--theme-duration) var(--theme-ease);
+}
+
+:global(html.theme-ready) .cta {
+  transition:
+    gap 200ms var(--ease),
+    opacity 160ms var(--ease),
+    color var(--theme-duration) var(--theme-ease);
 }
 
 .cta:hover {
@@ -130,11 +181,9 @@ html[data-theme="light"] .role {
 
 @keyframes heroIn {
   from {
-    opacity: 0;
     transform: scale(1.06);
   }
   to {
-    opacity: 1;
     transform: scale(1.02);
   }
 }
@@ -154,5 +203,15 @@ html[data-theme="light"] .role {
   .content {
     max-width: min(100% - (var(--gutter) * 2), 48rem);
     padding-bottom: clamp(4.5rem, 11vw, 7.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imageDark {
+    animation: none;
+  }
+
+  .content {
+    animation: none;
   }
 }

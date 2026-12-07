@@ -7,12 +7,15 @@ export default function Portfolio() {
     <section id="work" className={styles.section} aria-labelledby="portfolio-heading">
       <div className={`section-shell ${styles.inner}`}>
         <div className={styles.headingRow}>
-          <h2 id="portfolio-heading" className={styles.heading}>
+          <h2
+            id="portfolio-heading"
+            className={`${styles.heading} theme-ink theme-dissolve`}
+          >
             Portfolio
           </h2>
-          <div className={styles.rule} aria-hidden="true" />
+          <div className={`${styles.rule} theme-line`} aria-hidden="true" />
           <a
-            className={styles.more}
+            className={`${styles.more} theme-ink`}
             href="https://vimeo.com"
             target="_blank"
             rel="noreferrer"

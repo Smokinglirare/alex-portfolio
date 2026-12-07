@@ -4,6 +4,12 @@
   background: var(--bg);
 }
 
+:global(html.theme-ready) .footer {
+  transition:
+    background-color var(--theme-duration) var(--theme-ease),
+    border-color var(--theme-duration) var(--theme-ease);
+}
+
 .inner {
   display: grid;
   gap: clamp(1.4rem, 3vw, 2.2rem);

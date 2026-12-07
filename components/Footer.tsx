@@ -5,14 +5,21 @@ export default function Footer() {
     <footer id="contact" className={styles.footer}>
       <div className={`section-shell ${styles.inner}`}>
         <div className={styles.headingRow}>
-          <h2 className={styles.heading}>Let&apos;s Work Together</h2>
-          <div className={styles.rule} aria-hidden="true" />
+          <h2 className={`${styles.heading} theme-ink theme-dissolve`}>
+            Let&apos;s Work Together
+          </h2>
+          <div className={`${styles.rule} theme-line`} aria-hidden="true" />
         </div>
 
         <div className={styles.row}>
           <div className={styles.copy}>
-            <p className={styles.prompt}>Have a project in mind? Get in touch.</p>
-            <a className={styles.email} href="mailto:alexander@klondiras.se">
+            <p className={`${styles.prompt} theme-ink`}>
+              Have a project in mind? Get in touch.
+            </p>
+            <a
+              className={`${styles.email} theme-border theme-ink`}
+              href="mailto:alexander@klondiras.se"
+            >
               <span className={styles.envelope} aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
                   <rect x="3" y="5" width="18" height="14" rx="1.5" />
